@@ -1,0 +1,254 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<app-panel [titleSection]="title">
+    <div class="mb-8">
+        <div
+            class="bg-white rounded-lg shadow-xl p-5 max-w-6xl mx-auto mb-2"
+            [formGroup]="satConceptDetailForm"
+        >
+            <div class="max-w-full mx-auto">
+                <div class="space-y-4 mb-6 md:mb-8 form-group">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="space-y-2">
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                            >
+                                Clave
+                            </label>
+                            <div class="flex">
+                                <span
+                                    class="inline-flex items-center px-3 text-sm text-white bg-green-600 border-gray-300 rounded-s-md shadow-sm"
+                                >
+                                    No.
+                                </span>
+                                <input
+                                    type="text"
+                                    formControlName="clave"
+                                    class="form-input rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 focus:ring-green-600 focus:border-green-600 block flex-1 min-w-0 w-full text-sm p-2"
+                                    readonly
+                                />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                            >
+                                Alta
+                            </label>
+                            <div class="flex">
+                                <span
+                                    class="inline-flex items-center px-3 text-sm text-white bg-green-600 border-gray-300 rounded-s-md shadow-sm"
+                                >
+                                    Fecha
+                                </span>
+                                <input
+                                    type="text"
+                                    formControlName="fechaAlta"
+                                    class="form-input rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 focus:ring-green-600 focus:border-green-600 block flex-1 min-w-0 w-full text-sm p-2"
+                                    readonly
+                                />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label
+                                class="block text-sm font-medium text-gray-700"
+                            >
+                                Estado
+                            </label>
+                            <div class="flex">
+                                <span
+                                    class="inline-flex items-center px-3 text-sm text-white bg-green-600 border-gray-300 rounded-s-md shadow-sm"
+                                >
+                                    Tipo
+                                </span>
+                                <input
+                                    type="text"
+                                    formControlName="estado"
+                                    class="form-input rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 focus:ring-green-600 focus:border-green-600 block flex-1 min-w-0 w-full text-sm p-2"
+                                    readonly
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">
+                            Razón social
+                        </label>
+                        <div class="flex">
+                            <span
+                                class="inline-flex items-center px-3 text-sm text-white bg-green-600 border-gray-300 rounded-s-md shadow-sm"
+                            >
+                                Nombre
+                            </span>
+                            <input
+                                type="text"
+                                formControlName="nombre"
+                                class="form-input rounded-none rounded-e-lg bg-gray-50 border border-gray-300 text-gray-900 focus:ring-green-600 focus:border-green-600 block flex-1 min-w-0 w-full text-sm p-2"
+                                readonly
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-2"
+                >
+                    <div
+                        class="bg-yellow-100 text-yellow-800 px-4 py-3 rounded-lg flex-1"
+                    >
+                        * Al estar activa la casilla se validará cada concepto
+                    </div>
+                    <label class="flex items-center space-x-2">
+                        <input
+                            type="checkbox"
+                            formControlName="aplicaCatalogo"
+                            class="w-4 h-4 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500"
+                        />
+                        <span class="text-gray-700">Aplica catálogo SAT</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-6xl mx-auto">
+            <table
+                #satConceptTable
+                class="min-w-full divide-y divide-gray-300 rounded-lg"
+            >
+                <thead>
+                    <tr>
+                        <th
+                            *ngFor="let tableHeader of tableHeaders"
+                            [attr.data-sortable]="isSortable(tableHeader)"
+                            class="bg-green-600 text-white px-4 py-2 text-sm font-medium tracking-wider"
+                        >
+                            <span
+                                class="uppercase"
+                                [ngClass]="{
+                                    'flex items-center': isSortable(tableHeader)
+                                }"
+                            >
+                                {{ tableHeader }}
+                                <svg
+                                    *ngIf="isSortable(tableHeader)"
+                                    class="w-4 h-4 ms-1"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                                    />
+                                </svg>
+                            </span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-300">
+                    <tr
+                        *ngFor="let concept of satConcepts"
+                        class="border-b hover:bg-gray-50 text-center"
+                    >
+                        <td class="px-4 py-2">
+                            {{ concept.claveSat }}
+                        </td>
+                        <td class="px-4 py-2">
+                            {{ concept.descripcion }}
+                        </td>
+                        <td class="px-4 py-2">
+                            <ng-container
+                                *ngIf="concept.retencion; else uncheckRetencion"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-green-600 mx-auto"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"
+                                    />
+                                    <path
+                                        d="M9 12l2 2 4-4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </ng-container>
+                            <ng-template #uncheckRetencion>
+                                <svg
+                                    class="w-5 h-5 text-gray-400 mx-auto"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="3"
+                                        width="18"
+                                        height="18"
+                                        rx="2"
+                                        ry="2"
+                                    />
+                                </svg>
+                            </ng-template>
+                        </td>
+                        <td class="px-4 py-2">
+                            <ng-container
+                                *ngIf="concept.activo; else uncheckActivo"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-green-600 mx-auto"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"
+                                    />
+                                    <path
+                                        d="M9 12l2 2 4-4"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </ng-container>
+                            <ng-template #uncheckActivo>
+                                <svg
+                                    class="w-5 h-5 text-gray-400 mx-auto"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="3"
+                                        width="18"
+                                        height="18"
+                                        rx="2"
+                                        ry="2"
+                                    />
+                                </svg>
+                            </ng-template>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <app-loader *ngIf="isActiveLoader" [message]="'Obteniendo datos...'" />
+</app-panel>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

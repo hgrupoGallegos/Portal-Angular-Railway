@@ -1,0 +1,23 @@
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */
+
+body {
+    background-color: #f7fafc;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}

@@ -1,0 +1,127 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<header class="bg-white shadow-md py-4">
+    <!-- Contenedor principal del header -->
+    <div
+        class="container mx-auto flex justify-between items-center px-2 min-w-0"
+    >
+        <!-- Logo de la aplicación -->
+        <img [src]="assets.logo" alt="Logo" class="h-10 mr-8" />
+
+        <!-- Menú de navegación principal -->
+        <nav
+            class="hidden md:flex space-x-4 text-sm font-medium overflow-auto whitespace-nowrap custom-scrollbar"
+        >
+            <!-- Itera sobre cada sección para crear los enlaces -->
+            <a
+                *ngFor="let section of sections"
+                [href]="section.url"
+                class="text-gray-700 hover:text-green-600 transition-colors"
+            >
+                {{ section.name }}
+            </a>
+        </nav>
+
+        <!-- Contenedor para el menú de usuario y el botón de menú móvil -->
+        <div class="flex items-center space-x-4 md:space-x-0 ml-8">
+            <div class="relative">
+                <!-- Botón para alternar el menú del usuario -->
+                <button
+                    (click)="isUserMenuOpen = !isUserMenuOpen"
+                    class="flex text-sm rounded-full focus:ring-2 focus:ring-green-600"
+                >
+                    <span class="sr-only">Menú usuario</span>
+                    <!-- Icono del usuario -->
+                    <svg
+                        class="w-[25px] h-[25px] text-gray-800 hover:text-green-700 transition-colors"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0a8.949 8.949 0 0 0 4.951-1.488A3.987 3.987 0 0 0 13 16h-2a3.987 3.987 0 0 0-3.951 3.512A8.948 8.948 0 0 0 12 21Zm3-11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                        />
+                    </svg>
+                </button>
+
+                <!-- Menú desplegable del usuario -->
+                <div
+                    *ngIf="isUserMenuOpen"
+                    class="absolute right-0 z-50 mt-2 w-48 bg-white rounded-md shadow-lg py-1 ring-1 ring-red-600 ring-opacity-5"
+                >
+                    <div class="px-4 py-3">
+                        <!-- Muestra el nombre de usuario -->
+                        <span class="block text-sm text-gray-900">{{
+                            username
+                        }}</span>
+                        <!-- Muestra el nombre completo del usuario -->
+                        <span class="block text-sm text-gray-500 truncate">{{
+                            name
+                        }}</span>
+                    </div>
+                    <ul class="py-2">
+                        <!-- Opción para cerrar sesión -->
+                        <a
+                            href="javascript:void(0)"
+                            (click)="logout(); isUserMenuOpen = false"
+                            class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 hover:underline"
+                        >
+                            Salir
+                        </a>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Botón de menú para dispositivos móviles -->
+            <button
+                class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none"
+                (click)="toggleMenu()"
+            >
+                <svg
+                    class="w-6 h-6"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16"
+                    />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menú de navegación para dispositivos móviles -->
+    <div class="md:hidden" *ngIf="isMenuOpen">
+        <nav class="bg-white border-b border-gray-200 dark:bg-gray-900">
+            <div class="max-w-screen-xl mx-auto p-4">
+                <ul
+                    class="flex flex-col font-medium p-4 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white"
+                >
+                    <!-- Itera sobre cada sección para el menú móvil -->
+                    <li *ngFor="let section of sections">
+                        <a
+                            [href]="section.url"
+                            class="block py-2 px-3 text-gray-800 rounded-lg hover:bg-green-100 md:hover:bg-transparent md:hover:text-green-700 md:p-0"
+                        >
+                            {{ section.name }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

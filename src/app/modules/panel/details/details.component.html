@@ -1,0 +1,74 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<app-panel [titleSection]="title">
+    <div class="bg-white rounded-lg shadow-xl">
+        <div class="border-b border-gray-300">
+            <div class="md:flex hidden">
+                <ul
+                    class="flex flex-wrap -mb-px text-sm text-center"
+                    role="tablist"
+                >
+                    <li
+                        *ngFor="let tab of tabs"
+                        class="mr-4"
+                        [ngClass]="{
+                            'bg-green-50 border-green-600 text-green-600 border-b-2': activeTab === tab.id,
+                        }"
+                    >
+                        <button
+                            (click)="setActiveTab({ tabId: tab.id })"
+                            class="inline-block p-4 border-b-0 hover:border-gray-600 hover:text-green-600"
+                        >
+                            {{ tab.name }}
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <div class="md:hidden">
+                <select
+                    [(ngModel)]="activeTab"
+                    (change)="setActiveTab({ tabId: activeTab })"
+                    class="block w-full bg-white border-gray-300 text-gray-700 p-2 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500"
+                >
+                    <option *ngFor="let tab of tabs" [value]="tab.id">
+                        {{ tab.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="p-6">
+            <app-information *ngIf="activeTab === 'information'" />
+            <app-contacts *ngIf="activeTab === 'contacts'" />
+            <app-payment-details *ngIf="activeTab === 'payment'" />
+            <app-conditions *ngIf="activeTab === 'conditions'" />
+            <app-passwords *ngIf="activeTab === 'password'" />
+            <div
+                class="sm:col-span-2 text-center mt-10"
+                *ngIf="activeTab !== 'password'"
+            >
+                <button
+                    (click)="redirectToContact()"
+                    class="inline-flex items-center bg-green-500 text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-600 transition mx-auto"
+                >
+                    <svg
+                        class="w-5 h-5 mr-2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M16.5 9.4L12 13.5 7.5 9.4M3 7c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7z"
+                        ></path>
+                    </svg>
+                    Cambios y aclaraciones
+                </button>
+            </div>
+        </div>
+    </div>
+</app-panel>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

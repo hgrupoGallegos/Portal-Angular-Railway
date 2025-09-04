@@ -1,0 +1,176 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<div
+    [formGroup]="informationForm"
+    class="grid grid-cols-1 sm:grid-cols-2 gap-6 form-group"
+>
+    <div>
+        <label class="block text-sm font-medium text-gray-700">
+            Tipo de Persona
+        </label>
+        <div class="mt-1 flex items-center space-x-8">
+            <label class="inline-flex items-center">
+                <input
+                    type="radio"
+                    formControlName="tipoPersona"
+                    name="tipoPersona"
+                    value="fisica"
+                    class="form-radio text-green-600"
+                    readonly
+                />
+                <span class="ml-2 text-gray-700"> Física </span>
+            </label>
+            <label class="inline-flex items-center">
+                <input
+                    type="radio"
+                    formControlName="tipoPersona"
+                    name="tipoPersona"
+                    value="moral"
+                    class="form-radio text-green-600"
+                    readonly
+                />
+                <span class="ml-2 text-gray-700"> Moral </span>
+            </label>
+        </div>
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> E-mail </label>
+        <input
+            type="email"
+            formControlName="email"
+            name="email"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> Clave </label>
+        <input
+            type="text"
+            formControlName="clave"
+            name="clave"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> R.F.C. </label>
+        <input
+            type="text"
+            formControlName="rfc"
+            name="rfc"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div *ngIf="isFisica">
+        <label class="block text-sm font-medium text-gray-700"> C.U.R.P </label>
+        <input
+            type="text"
+            formControlName="curp"
+            name="curp"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div *ngIf="isFisica">
+        <label class="block text-sm font-medium text-gray-700"> Nombre </label>
+        <input
+            type="text"
+            formControlName="nombre"
+            name="nombre"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div *ngIf="isFisica">
+        <label class="block text-sm font-medium text-gray-700">
+            Apellido Paterno
+        </label>
+        <input
+            type="text"
+            formControlName="apellidoPaterno"
+            name="apellidoPaterno"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div *ngIf="isFisica">
+        <label class="block text-sm font-medium text-gray-700">
+            Apellido Materno
+        </label>
+        <input
+            type="text"
+            formControlName="apellidoMaterno"
+            name="apellidoMaterno"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700">
+            Razón Social
+        </label>
+        <input
+            type="text"
+            formControlName="razonSocial"
+            name="razonSocial"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700">
+            Dirección Fiscal
+        </label>
+        <input
+            type="text"
+            formControlName="direccionFiscal"
+            name="direccionFiscal"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> Colonia </label>
+        <input
+            type="text"
+            formControlName="colonia"
+            name="colonia"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> Ciudad </label>
+        <input
+            type="text"
+            formControlName="ciudad"
+            name="ciudad"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> C.P. </label>
+        <input
+            type="text"
+            formControlName="codigoPostal"
+            name="codigoPostal"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700"> Estado </label>
+        <input
+            type="text"
+            formControlName="estado"
+            name="estado"
+            class="form-input mt-1 block w-full rounded-md bg-gray-50 border-gray-300 shadow-sm focus:ring-green-500 focus:border-green-500"
+            readonly
+        />
+    </div>
+</div>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

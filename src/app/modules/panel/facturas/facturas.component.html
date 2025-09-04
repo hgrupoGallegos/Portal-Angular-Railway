@@ -1,0 +1,232 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<app-panel [titleSection]="title">
+    <div class="mb-8">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-6xl mx-auto mb-2">
+            <div class="max-w-full mx-auto space-y-6" [formGroup]="invoiceForm">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                    formGroupName="fechas"
+                >
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-gray-700">
+                            Fecha de inicio
+                        </label>
+                        <input
+                            type="date"
+                            formControlName="fechaInicio"
+                            [ngClass]="{
+                                'border-red-600 ring-red-600': showDateErrors
+                            }"
+                            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-600 focus:border-green-600"
+                        />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-gray-700">
+                            Fecha de fin
+                        </label>
+                        <input
+                            type="date"
+                            formControlName="fechaFin"
+                            [ngClass]="{
+                                'border-red-600 ring-red-600': showDateErrors
+                            }"
+                            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-600 focus:border-green-600"
+                        />
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-gray-700">
+                            Estatus
+                        </label>
+                        <select
+                            formControlName="estatus"
+                            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-600 focus:border-green-600"
+                        >
+                            <option value="" selected disabled>
+                                Selecciona un estatus
+                            </option>
+                            <option
+                                *ngFor="let status of invoiceStatus"
+                                [value]="status"
+                            >
+                                {{ status }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-gray-700">
+                            Número de factura
+                        </label>
+                        <input
+                            type="text"
+                            formControlName="numeroFactura"
+                            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-green-600 focus:border-green-600"
+                            placeholder="Buscar por número"
+                        />
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <button
+                        (click)="findInvoice()"
+                        [disabled]="hasEmptyValues || showDateErrors"
+                        [ngClass]="{
+                            'bg-gray-500': hasEmptyValues || showDateErrors
+                        }"
+                        class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-500"
+                    >
+                        {{ textButton }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-6xl mx-auto">
+            <div class="max-w-full mx-auto space-y-4">
+                <div
+                    class="overflow-x-auto rounded-lg border border-gray-300 custom-scrollbar"
+                >
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead
+                            class="bg-green-600 text-white uppercase sticky top-0 z-10"
+                        >
+                            <tr>
+                                <th
+                                    *ngFor="
+                                        let invoiceHeader of invoiceHeaders;
+                                        let i = index
+                                    "
+                                    class="px-6 py-3 text-center text-sm font-medium tracking-wider"
+                                    [ngClass]="{
+                                        'cursor-pointer':
+                                            filteredInvoices.length !== 0 &&
+                                            isSortable(invoiceHeader)
+                                    }"
+                                    (click)="sortDataEvent(invoiceHeader)"
+                                >
+                                    {{ invoiceHeader }}
+                                    <span
+                                        *ngIf="
+                                            sortColumn === headerNormalized[i]
+                                        "
+                                        class="ml-1"
+                                    >
+                                        {{
+                                            sortDirection === 'asc' ? '↑' : '↓'
+                                        }}
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @if(filteredInvoices.length === 0) {
+                            <tr class="text-center">
+                                <td class="px-3 py-2" colspan="6">
+                                    No se encontraron resultados
+                                </td>
+                            </tr>
+                            } @else {
+                            <tr
+                                *ngFor="let invoice of paginatedInvoices"
+                                class="border-b hover:bg-gray-50 text-center"
+                            >
+                                <td class="px-4 py-2">
+                                    {{ invoice.numero }}
+                                </td>
+                                <td class="px-4 py-2">
+                                    {{ invoice.fecha }}
+                                </td>
+                                <td class="px-4 py-2">
+                                    {{ invoice.monto | currency }}
+                                </td>
+                                <td
+                                    class="px-4 py-2 text-sm"
+                                    [ngClass]="{
+                                                    'text-green-600 bg-green-50': isSuccessInvoice(invoice),
+                                                    'text-red-600 bg-red-50': isCancelledInvoice(invoice),
+                                                }"
+                                >
+                                    {{ invoice.estatus }}
+                                </td>
+                                <td class="px-4 py-2">
+                                    <button
+                                        *ngIf="isSuccessInvoice(invoice)"
+                                        (click)="cancelInvoice(invoice)"
+                                        class="text-red-500 hover:text-red-700 text-sm font-medium border border-red-500 hover:border-red-700 hover:bg-red-100 rounded-lg px-2 py-1 transition-colors"
+                                    >
+                                        Cancelar
+                                    </button>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-sm text-gray-700">
+                        {{ recordsInfo }}
+                    </span>
+                    <ul class="inline-flex -space-x-px text-sm">
+                        <li>
+                            <button
+                                (click)="changePage(currentPage - 1)"
+                                [disabled]="currentPage === 0"
+                                [ngClass]="{
+                                    'hover:text-white': currentPage > 0
+                                }"
+                                class="flex items-center justify-center px-3 py-2 rounded-l-lg bg-white border border-gray-300 text-gray-500 hover:bg-green-600 transition-colors disabled:bg-gray-300"
+                            >
+                                <svg
+                                    class="w-3.5 h-3.5 me-2 rtl:rotate-180"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 6 10"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M5 1 1 5l4 4"
+                                    />
+                                </svg>
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                (click)="changePage(currentPage + 1)"
+                                [disabled]="currentPage >= totalPages - 1"
+                                [ngClass]="{
+                                    'hover:text-white':
+                                        currentPage < totalPages - 1
+                                }"
+                                class="flex items-center justify-center px-3 py-2 rounded-r-lg bg-white border border-gray-300 text-gray-500 hover:bg-green-600 transition-colors disabled:bg-gray-300"
+                            >
+                                <svg
+                                    class="w-3.5 h-3.5 ms-2 rtl:rotate-180"
+                                    aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 6 10"
+                                >
+                                    <path
+                                        stroke="currentColor"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="m1 9 4-4-4-4"
+                                    />
+                                </svg>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-panel>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

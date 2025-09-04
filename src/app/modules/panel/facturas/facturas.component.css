@@ -1,0 +1,8 @@
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */

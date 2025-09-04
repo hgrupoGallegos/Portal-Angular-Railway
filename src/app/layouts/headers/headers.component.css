@@ -1,0 +1,30 @@
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */
+/**
+ * Estilos personalizados para la barra de desplazamiento horizontal
+ * Estos estilos mejoran la apariencia visual de la navegación cuando hay scroll
+ */
+
+/* Define el tamaño vertical de la barra de desplazamiento */
+.custom-scrollbar::-webkit-scrollbar {
+    height: 0.5rem;
+}
+
+/* Estiliza el fondo (track) de la barra de desplazamiento */
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f8f9fa;  /* Color gris claro para el fondo */
+    border-radius: 0.4rem; /* Bordes redondeados */
+}
+
+/* Estiliza el control deslizante (thumb) de la barra de desplazamiento */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #dee2e6; /* Color gris para el control deslizante */
+    border-radius: 0.4rem; /* Bordes redondeados */
+    transition: background-color 0.3s; /* Animación suave al cambiar de color */
+}
+
+/* Efecto hover para el control deslizante */
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #adb5bd; /* Color gris más oscuro al pasar el mouse */
+}
+
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */

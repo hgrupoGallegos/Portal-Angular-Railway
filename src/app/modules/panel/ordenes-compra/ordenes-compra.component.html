@@ -1,0 +1,12 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<app-panel [titleSection]="title">
+    <div class="mb-8">
+        @if (orderNumber && orderNumber !== '') {
+        <app-orden-compra />
+        } @else {
+        <app-tabla-ordenes-compra />
+        }
+    </div>
+    <app-loader *ngIf="isActiveLoader" [message]="'Obteniendo datos...'" />
+</app-panel>

@@ -1,0 +1,109 @@
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->
+
+<div class="overflow-x-auto rounded-lg">
+    <table #paymentTable class="min-w-full divide-y divide-gray-300 rounded-lg">
+        <thead>
+            <tr>
+                <th
+                    *ngFor="let tableHeader of tableHeaders"
+                    [attr.data-sortable]="isSortable(tableHeader)"
+                    class="bg-green-600 text-white px-4 py-2 text-sm font-medium tracking-wider"
+                >
+                    <span
+                        class="uppercase"
+                        [ngClass]="{
+                            'flex items-center': isSortable(tableHeader),
+                        }"
+                    >
+                        {{ tableHeader }}
+                        <svg
+                            *ngIf="isSortable(tableHeader)"
+                            class="w-4 h-4 ms-1"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="m8 15 4 4 4-4m0-6-4-4-4 4"
+                            />
+                        </svg>
+                    </span>
+                </th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-300">
+            <tr
+                *ngFor="let payment of allPaymentDetails"
+                class="border-b hover:bg-gray-50 text-center text-sm"
+            >
+                <td class="px-4 py-2">
+                    <ng-container
+                        *ngIf="payment.preferente; else uncheckPreferente"
+                    >
+                        <svg
+                            class="w-5 h-5 text-green-600 mx-auto"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path
+                                d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"
+                            />
+                            <path
+                                d="M9 12l2 2 4-4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </ng-container>
+                    <ng-template #uncheckPreferente>
+                        <svg
+                            class="w-5 h-5 text-gray-400 mx-auto"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <rect
+                                x="3"
+                                y="3"
+                                width="18"
+                                height="18"
+                                rx="2"
+                                ry="2"
+                            />
+                        </svg>
+                    </ng-template>
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.cuenta }}
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.banco }}
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.beneficiario }}
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.clabe }}
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.sucursal }}
+                </td>
+                <td class="px-4 py-2">
+                    {{ payment.referencia }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Fernando Salazar Manzano - Desarrollador Web - SISTEMAS -->

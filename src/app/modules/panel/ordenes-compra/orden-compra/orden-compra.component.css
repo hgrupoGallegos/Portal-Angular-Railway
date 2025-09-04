@@ -1,0 +1,37 @@
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */
+
+/* Ocultar elementos no deseados al imprimir */
+@media print {
+    body * {
+        visibility: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    .printable-area,
+    .printable-area * {
+        visibility: visible;
+    }
+
+    .printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    /* Ajustar tablas para impresión */
+    table {
+        width: 100% !important;
+        border-collapse: collapse;
+    }
+
+    /* Ocultar botones y elementos interactivos */
+    button,
+    input,
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Fernando Salazar Manzano - Desarrollador Web - SISTEMAS */

@@ -1,0 +1,872 @@
+type: collection.insomnia.rest/5.0
+name: APIs GALLEGOS
+meta:
+  id: wrk_2747d3dd008144cfb67a7e00809ff9e4
+  created: 1738343038168
+  modified: 1738343038168
+collection:
+  - name: AUTH
+    meta:
+      id: fld_ffc19578b80441a5a8373688b9495c11
+      created: 1738346925776
+      modified: 1741201453782
+      sortKey: -1738346925976
+    children:
+      - url: "{{ _.url }}/Login.aspx"
+        name: Login
+        meta:
+          id: req_9ba06fa011254057be7b2793a2989c7c
+          created: 1738346930016
+          modified: 1741802702698
+          isPrivate: false
+          sortKey: -1738346930016
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: user
+              value: HDM001017AS1
+              id: pair_e1a65acdef6f4b4eb0c80e0332c299fd
+              disabled: false
+            - id: pair_c28d1766280e47e782adda2923377e2a
+              name: pass
+              value: HDM0AS1
+              disabled: false
+            - id: pair_651d5eba4e0b482ea82e4bb075254367
+              name: user
+              value: CCO090421EG8
+              disabled: true
+            - id: pair_eff1c0b9b52247c2802969af28ffff5a
+              name: pass
+              value: CONFYA2149
+              disabled: true
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+            id: pair_5bde830f4b7b4482b2f75f262da9e8b9
+            disabled: false
+          - name: User-Agent
+            value: insomnia/10.3.0
+            id: pair_c30543df69934ee2b5639aa5b95d13ac
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/Logout.aspx"
+        name: Logout
+        meta:
+          id: req_25ee66e4df0a4230aa34f548cc37099e
+          created: 1738347217497
+          modified: 1742321783459
+          isPrivate: false
+          sortKey: -1738346929966
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - id: pair_6c99a05003a94ccfbdf06aac39b4d664
+              name: idProveedor
+              value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60 %}"
+              disabled: false
+            - id: pair_be73b2e4dfd3470aa6374a5bc66707d3
+              name: token
+              value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+              disabled: false
+            - id: pair_a8dc4261060a4213a828b55877db3d45
+              name: token
+              value: 00a4b3cb1f3c4f92409657f8a48ff6c836ac54da
+              disabled: true
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/10.3.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _['url-admin'] }}/ChromeExtension/ChromeExtension/filtro"
+        name: Login Admin
+        meta:
+          id: req_61ef11214d024177a566dad481f608a1
+          created: 1741965442592
+          modified: 1744217134041
+          isPrivate: false
+          description: |-
+            {
+            	"filtro": "h",
+            	"user": "hsanchez",
+            	"pass": "PHSanchez",
+            	"portal_pisos": 1,
+            	"portal_confya": 2,
+            	"portal_gc_vivienda": 3,
+            	"portal_urbanizadora": 4,
+            	"portal_muros": 5
+            }
+          sortKey: -1738346929991
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"filtro": "",
+            	"user": "hsanchez",
+            	"pass": "PHSanchez",
+            	"portal": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/10.3.0
+            id: pair_c30543df69934ee2b5639aa5b95d13ac
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: PANEL
+    meta:
+      id: fld_9aeedf07eda64e078b844f1cbd9d45f3
+      created: 1741201436371
+      modified: 1741201452452
+      sortKey: -1738346925876
+    children:
+      - name: DETALLES
+        meta:
+          id: fld_3480914bf02d47a79bf6862f5b7153cf
+          created: 1741201659006
+          modified: 1741201666671
+          sortKey: -1741201659006
+        children:
+          - url: "{{ _.url }}/Details.aspx"
+            name: Details
+            meta:
+              id: req_3004c5ca0c9f48ed8613842d96a70473
+              created: 1741201462593
+              modified: 1742318246666
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_0de734fff02d449dbbbe2b8320eed92f
+                  name: lastActivity
+                  value: 2025,03,11,11,49,04
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.url }}/ReestablecePassword.aspx"
+            name: CHANGE PASS
+            meta:
+              id: req_505129e51e7d42fbbe0b34c97892eabd
+              created: 1741628242025
+              modified: 1741632673672
+              isPrivate: false
+              sortKey: -1739774300712
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_17895d9506c04f97b0e667e50457aaa7
+                  name: passactual
+                  value: HDM0AS1
+                  disabled: false
+                - id: pair_e30714e46b284b508c734bc5522625cb
+                  name: pass1
+                  value: HDM0AS1
+                  disabled: false
+                - id: pair_dc24998717ac4430b50e6cb6352b8adf
+                  name: pass2
+                  value: HDM0AS1
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: CONCEPTOS SAT
+        meta:
+          id: fld_8dbebf05bbbf455da4e56913f08858b2
+          created: 1741645634884
+          modified: 1741645634884
+          sortKey: -1739774292491
+        children:
+          - url: "{{ _.url }}/Details.aspx"
+            name: Conceptos
+            meta:
+              id: req_a42d3cdf194f42c7909308761d8c680b
+              created: 1741645634885
+              modified: 1742315150879
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: ESTADO CUENTA
+        meta:
+          id: fld_8d29da98a67844ab939785f891487c24
+          created: 1741645651942
+          modified: 1741714042590
+          sortKey: -1739060609233.5
+        children:
+          - url: "{{ _.url }}/EstadoCuenta.aspx"
+            name: Estado cuenta
+            meta:
+              id: req_3aeb8200c61548d595d089f453c46f03
+              created: 1741645651944
+              modified: 1742583690242
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_55403cf8bac243a5ab658933e8eb336a
+                  name: pag
+                  value: "1"
+                  disabled: false
+                - id: pair_6cb8e19f7f3e4968892290b9daa38d87
+                  name: fecha1
+                  value: 01/01/2025
+                  disabled: false
+                - id: pair_a5fa81aba8ca4ee694cbc4c819c1a524
+                  name: fecha2
+                  value: 28/02/2025
+                  disabled: false
+                - id: pair_72d8ff21c2954ecdbf99e78f7545aad4
+                  name: lastActivity
+                  value: 2025,03,11,11,51,15
+                  disabled: true
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: FACTURAS
+        meta:
+          id: fld_09065b7fb4a7497b9471f184ec143e10
+          created: 1742315177224
+          modified: 1742315177224
+          sortKey: -1738703767604.75
+        children:
+          - url: "{{ _.url }}/Facturas.aspx"
+            name: Facturas get
+            meta:
+              id: req_c6a5ae40fb284194baced628dbca4c5d
+              created: 1742315177228
+              modified: 1744221232676
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_55403cf8bac243a5ab658933e8eb336a
+                  name: pag
+                  value: "1"
+                  disabled: true
+                - id: pair_6cb8e19f7f3e4968892290b9daa38d87
+                  name: fecha1
+                  value: 01/01/2025
+                  disabled: false
+                - id: pair_a5fa81aba8ca4ee694cbc4c819c1a524
+                  name: fecha2
+                  value: 30/01/2025
+                  disabled: false
+                - id: pair_6c6cef89656f410aa55918e011776d1b
+                  name: status
+                  value: todos
+                  disabled: true
+                - id: pair_6cf03ca089244b25bcc6986722a0fba6
+                  name: nofactura
+                  value: "1"
+                  disabled: true
+                - id: pair_72d8ff21c2954ecdbf99e78f7545aad4
+                  name: lastActivity
+                  value: 2025,04,09,11,51,15
+                  disabled: true
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.url }}/FacturasUpload.aspx"
+            name: subir facturas
+            meta:
+              id: req_783aa8ef0a02408ba6edc4fdcd6d7144
+              created: 1744758673198
+              modified: 1744758869505
+              isPrivate: false
+              sortKey: -1740844828734
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_68a09d9cfd6c4ac9b4364934ae965eb6
+                  name: __facxml
+                  disabled: false
+                  type: file
+                - id: pair_c9562f4c7d844a54bdb5bf7c6b395066
+                  name: rfcGallegos
+                  disabled: false
+                  type: text
+                  multiline: false
+                - id: pair_7e8aace62820488a8723320072c60a0c
+                  name: monto
+                  disabled: true
+                - id: pair_a3d1ccebe7284c03871754fe5467b839
+                  name: nomfac
+                  disabled: false
+                - id: pair_70c99be8cd9249c093dae991c625bb92
+                  name: noorden
+                  disabled: true
+                - id: pair_7e6d3cccf22841718dde7f83befcb1e0
+                  name: ordenes
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.url }}/FacturaCan.aspx"
+            name: cancelar facturas
+            meta:
+              id: req_8964adf2d8c644b6a896ddde38f92b51
+              created: 1744758893013
+              modified: 1744758931900
+              isPrivate: false
+              sortKey: -1740666407397
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_68a09d9cfd6c4ac9b4364934ae965eb6
+                  name: __facxml
+                  disabled: false
+                  type: file
+                - id: pair_c9562f4c7d844a54bdb5bf7c6b395066
+                  name: rfcGallegos
+                  disabled: false
+                  type: text
+                  multiline: false
+                - id: pair_7e8aace62820488a8723320072c60a0c
+                  name: monto
+                  disabled: false
+                - id: pair_a3d1ccebe7284c03871754fe5467b839
+                  name: nomfac
+                  disabled: false
+                - id: pair_70c99be8cd9249c093dae991c625bb92
+                  name: nofactura
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: ORDENES DE COMPRA
+        meta:
+          id: fld_9cd3187badc74977bf3af9f8b7f4097e
+          created: 1742316224594
+          modified: 1744757147055
+          sortKey: -1738525346790.375
+        children:
+          - url: "{{ _.url }}/OrdenesCompra.aspx"
+            name: ordenes compra
+            meta:
+              id: req_1748e74e9a11435a8bae18c1e430c492
+              created: 1742316224596
+              modified: 1743522302696
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_6cb8e19f7f3e4968892290b9daa38d87
+                  name: fecha1
+                  value: 01/01/2025
+                  disabled: true
+                - id: pair_a5fa81aba8ca4ee694cbc4c819c1a524
+                  name: fecha2
+                  value: 30/01/2025
+                  disabled: true
+                - id: pair_55403cf8bac243a5ab658933e8eb336a
+                  name: pag
+                  value: "1"
+                  disabled: true
+                - id: pair_837194b07d18454fa165746fc60b4670
+                  name: factura
+                  disabled: true
+                - id: pair_146fea3a731f4e138e0c51b217b50e34
+                  name: status
+                  value: Autorizada
+                  disabled: true
+                - id: pair_65b27ce3a4f9470a8512e3936dcb78ac
+                  name: noorden
+                  disabled: true
+                - id: pair_72d8ff21c2954ecdbf99e78f7545aad4
+                  name: lastActivity
+                  value: 2025,03,11,11,51,15
+                  disabled: true
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.url }}/OrdenCompra.aspx"
+            name: orden compra
+            meta:
+              id: req_4c8831430d8944d98e94454414f87e30
+              created: 1742941732180
+              modified: 1743698413005
+              isPrivate: false
+              sortKey: -1740487986060
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_65b27ce3a4f9470a8512e3936dcb78ac
+                  name: noorden
+                  value: "260940"
+                  disabled: false
+                - id: pair_6cb8e19f7f3e4968892290b9daa38d87
+                  name: fecha1
+                  value: 01/01/2025
+                  disabled: true
+                - id: pair_a5fa81aba8ca4ee694cbc4c819c1a524
+                  name: fecha2
+                  value: 30/01/2025
+                  disabled: true
+                - id: pair_55403cf8bac243a5ab658933e8eb336a
+                  name: pag
+                  value: "1"
+                  disabled: true
+                - id: pair_837194b07d18454fa165746fc60b4670
+                  name: factura
+                  disabled: true
+                - id: pair_146fea3a731f4e138e0c51b217b50e34
+                  name: status
+                  value: Autorizada
+                  disabled: true
+                - id: pair_72d8ff21c2954ecdbf99e78f7545aad4
+                  name: lastActivity
+                  value: 2025,03,11,11,51,15
+                  disabled: true
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _['url-admin'] }}/OrdenCompra/OrdenCompra/CtaBco"
+            name: Cuenta bancaria
+            meta:
+              id: req_3fcc5f4cc5b449349fc731ef8fa8692c
+              created: 1744042481854
+              modified: 1744217203383
+              isPrivate: false
+              sortKey: -1740131143386
+            method: GET
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_65b27ce3a4f9470a8512e3936dcb78ac
+                  name: noorden
+                  value: "260940"
+                  disabled: false
+                - id: pair_6cb8e19f7f3e4968892290b9daa38d87
+                  name: fecha1
+                  value: 01/01/2025
+                  disabled: true
+                - id: pair_a5fa81aba8ca4ee694cbc4c819c1a524
+                  name: fecha2
+                  value: 30/01/2025
+                  disabled: true
+                - id: pair_55403cf8bac243a5ab658933e8eb336a
+                  name: pag
+                  value: "1"
+                  disabled: true
+                - id: pair_837194b07d18454fa165746fc60b4670
+                  name: factura
+                  disabled: true
+                - id: pair_146fea3a731f4e138e0c51b217b50e34
+                  name: status
+                  value: Autorizada
+                  disabled: true
+                - id: pair_72d8ff21c2954ecdbf99e78f7545aad4
+                  name: lastActivity
+                  value: 2025,03,11,11,51,15
+                  disabled: true
+            parameters:
+              - id: pair_52f247eda91c40a194259c44935071fa
+                name: cta
+                value: "7730557"
+                disabled: false
+              - id: pair_87fc7c6a0c604c4eb8f7142c47089662
+                name: orden
+                value: "261533"
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.url }}/ComprobanteEntrega.aspx"
+            name: comprobante de entrega
+            meta:
+              id: req_82464618f2bb41e7b2f8f23f40e5fc09
+              created: 1744757207574
+              modified: 1744757268674
+              isPrivate: false
+              sortKey: -1740309564723
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - id: pair_9da6fc5012d04fb3bbf47c27bac7d1c8
+                  name: idProveedor
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60
+                    %}"
+                  disabled: false
+                - id: pair_6376aacda4bb460fae489d95a90ebf3d
+                  name: token
+                  value: "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c',
+                    'b64::JC50b2tlbg==::46b', 'never', 60 %}"
+                  disabled: false
+                - id: pair_27fe965b834d4f599d4b4cfcdd96ad3b
+                  name: file
+                  disabled: false
+                  type: file
+                - id: pair_013765d617e44572ac91309e39d048bf
+                  name: noorden
+                  disabled: false
+                - id: pair_4e2f952eff6d451bb8ce9a54087601ac
+                  name: noobra
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: multipart/form-data
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: COMPLEMENTOS PAGO
+        meta:
+          id: fld_e32c9cad1d024f799d6bc0a4b7c28bf4
+          created: 1742321796832
+          modified: 1742321796832
+          sortKey: -1738436136383.1875
+        children:
+          - url: "{{ _['url-webapi'] }}/portalProveedores/complementoPago/get"
+            name: complementos get
+            meta:
+              id: req_567820f23cc247418f33a1fc4426e41f
+              created: 1742321796835
+              modified: 1744406009508
+              isPrivate: false
+              sortKey: -1741201671408
+            method: POST
+            body:
+              mimeType: application/json
+              text: >-
+                {
+                	"id_proveedor": "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c', 'b64::JC5kYXRhLlRhYmxlWzBdLnByb19jdmU=::46b', 'never', 60 %}",
+                	"token": "{% response 'body', 'req_9ba06fa011254057be7b2793a2989c7c', 'b64::JC50b2tlbg==::46b', 'never', 60 %}",
+                	"fecha_inicio": "22/01/2025",
+                	"fecha_fin": "09/04/2025",
+                	"url": "{{ _['url-admin'] }}/ComplementoPago/ComplementoPago/Get"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/10.3.1
+            authentication:
+              type: none
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_4d7f175f7d5b155c535c743159d2e6e125796225
+    created: 1738343038172
+    modified: 1738343726732
+  cookies:
+    - key: laravel_session
+      value: eyJpdiI6Ink0aVwvZ3dOZUI2ZXpPbE5jRzg2Wm13PT0iLCJ2YWx1ZSI6IlNOTkg1SlpWVm9MS0pLR2NQUFlOQ29sZGdGY3E5N0gxTW9JdGJFRWdYQU45YjdKSVhiOU1oM2srQWxsMkJzaWdUM2tjUU1NVnVkdjlkK1VkSEpZNXFBPT0iLCJtYWMiOiIxMWUwZTRkNjdiYWRkYjA3MTM1MTIwNTU3MzEyM2YxMjk3YWM3MWJjOWFmMTNiOTlmZDhkNGFlMzExMWRmMmIzIn0%3D
+      maxAge: 900
+      domain: portalprov.gallegosconstrucciones.com
+      path: /
+      httpOnly: true
+      hostOnly: true
+      creation: 2025-01-31T17:08:45.351Z
+      lastAccessed: 2025-01-31T17:15:26.732Z
+      id: f772039c-93af-4fa2-b7d8-20b956477177
+environments:
+  name: Base Environment
+  meta:
+    id: env_4d7f175f7d5b155c535c743159d2e6e125796225
+    created: 1738343038170
+    modified: 1741201605563
+    isPrivate: false
+  subEnvironments:
+    - name: New Environment
+      meta:
+        id: env_85185d9b66a64ed388f11afe94cf1968
+        created: 1741201503732
+        modified: 1744405998755
+        isPrivate: true
+        sortKey: 1741201503732
+      data:
+        url: http://grupogallegos.dyndns.biz:8087/sicocoportalprov
+        url-admin: http://grupogallegos.dyndns.biz:8087/sicocoportalprovapi/api
+        url-webapi: https://webapi.gallegosconstrucciones.com/api
+      color: "#ffffff"
